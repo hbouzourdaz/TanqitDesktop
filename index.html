@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حجز النقاط من دفتر التنقيط — نسخة مكتبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14202b;--navy:#24425f;--red:#c8312b;--amber:#ffd76e;--panel:#f4f7fa;--line:#d8dee5;--ok:#1e7e34}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.75 'Readex Pro',Tahoma,system-ui,sans-serif;color:var(--ink);background:#eef2f6}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* ===== الترويسة ===== */
+.hero{background:linear-gradient(160deg,#24425f 0%,#14202b 78%);color:#fff;padding:56px 0 46px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(600px 220px at 12% 0%,rgba(200,49,43,.22),transparent 60%),
+  radial-gradient(500px 260px at 88% 100%,rgba(255,215,110,.10),transparent 60%)}
+.hero .wrap{position:relative}
+.badge{display:inline-block;font-size:12.5px;font-weight:600;background:var(--red);color:#fff;padding:4px 14px;letter-spacing:.5px}
+.hero h1{font-size:34px;font-weight:700;margin:14px 0 6px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;color:#c8d4e0;margin-top:6px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+.chip{font-size:13px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);padding:5px 14px;color:#e7eef5}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:15px 34px;border:1.5px solid #fff;transition:.2s}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,49,43,.45)}
+.dl-btn svg{width:22px;height:22px;fill:#fff}
+.dl-note{font-size:13px;color:#aebccb;margin-top:10px}
+.alt-dl{color:#ffd76e;font-size:14px;text-decoration:none;border-bottom:1px dashed #ffd76e55}
+.alt-dl:hover{color:#ffe9a8}
+
+/* ===== الأقسام ===== */
+section{padding:44px 0}
+.sec-title{font-size:24px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.sec-sub{font-size:15px;color:#5a6a78;margin-bottom:24px}
+
+/* المزايا */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);padding:18px 16px;transition:.2s}
+.card:hover{border-color:var(--navy);transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,32,43,.08)}
+.card .ic{font-size:26px}
+.card b{display:block;font-size:15.5px;color:var(--navy);margin:8px 0 4px}
+.card p{font-size:13.5px;color:#5a6a78;line-height:1.7}
+
+/* الخطوات */
+.steps{counter-reset:st;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{background:#fff;border:1px solid var(--line);padding:16px;position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-14px;right:16px;width:30px;height:30px;background:var(--navy);color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink)}
+.step b{display:block;font-size:14.5px;color:var(--navy);margin:8px 0 4px}
+.step p{font-size:13px;color:#5a6a78}
+
+/* نموذج الوثيقة */
+.docmock{background:#fff;border:1.5px solid var(--ink);padding:18px;max-width:640px;margin:0 auto}
+.docmock h3{text-align:center;font-size:17px;text-decoration:underline;margin-bottom:10px}
+.docmock .meta{display:flex;justify-content:space-around;flex-wrap:wrap;font-size:12.5px;font-weight:600;margin-bottom:10px;color:#3a4a58}
+.docmock table{width:100%;border-collapse:collapse;font-size:13.5px}
+.docmock th,.docmock td{border:1px solid var(--ink);padding:6px 8px;text-align:center}
+.docmock th{background:var(--panel)}
+.docmock td.fill{color:var(--red);font-weight:600}
+.docmock .foot{text-align:center;font-size:12px;color:#5a6a78;margin-top:10px}
+
+/* حقوق المطوّر */
+.dev-credit{background:linear-gradient(135deg,#24425f,#14202b);color:#fff;padding:22px;text-align:center;position:relative;overflow:hidden;border:1px solid var(--ink)}
+.dev-credit::after{content:'';position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-90px) skewX(-12deg)}55%,100%{transform:translateX(360px) skewX(-12deg)}}
+.dev-star{font-size:22px;color:var(--amber);text-shadow:0 0 10px rgba(255,215,110,.6)}
+.dev-label{font-size:12px;opacity:.85;margin-top:4px}
+.dev-name{font-size:18px;font-weight:600;letter-spacing:.5px;margin:2px 0}
+.dev-copy{font-size:12px;opacity:.75}
+
+footer{padding:26px 0 40px;text-align:center;font-size:13px;color:#7a8894}
+@media (max-width:640px){.hero h1{font-size:26px}.dl-btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">نسخة مكتبي • Windows</span>
+    <h1>حجز النقاط من دفتر التنقيط
+      <small>برنامج مكتبي متكامل: وثيقة حجز ذكية من ملف الإكسل، قراءة بالذكاء الاصطناعي، إدخال بالعين، حجز صوتي، وطباعة — مع الحفاظ الكامل على تنسيق ملف الإكسل الأصلي.</small>
+    </h1>
+    <div class="chips">
+      <span class="chip">💾 يحفظ بنفس تنسيق الإكسل</span>
+      <span class="chip">🎙️ حجز صوتي</span>
+      <span class="chip">🤖 ذكاء اصطناعي</span>
+      <span class="chip">📄 تحويل PDF لصور</span>
+      <span class="chip">🖨️ طباعة A4</span>
+      <span class="chip">🔌 يعمل دون إنترنت</span>
+    </div>
+    <a class="dl-btn" href="TanqitPoints-win64.zip" download>
+      <svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4l-6 6zm-8 4v-2h16v2H4z"/></svg>
+      تحميل البرنامج (Windows 64-bit)
+    </a>
+    <div class="dl-note">حجم الملف ≈ 270 MB • بصيغة ZIP • بعد التحميل فكّ الضغط وشغّل <b dir="ltr">TanqitPoints.exe</b> — لا يحتاج تثبيتًا ولا Node.js
+      <br>إن كان البرنامج موجودًا على هذا الجهاز: <a class="alt-dl" href="TanqitPoints-win32-x64/TanqitPoints.exe">تشغيل النسخة المثبتة مباشرة</a></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title">لماذا هذه النسخة؟</div>
+    <div class="sec-sub">كل ما كان في التطبيق الويب، لكن بسرعة النوافذ الأصلية وحفظ مباشر على القرص.</div>
+    <div class="grid">
+      <div class="card"><div class="ic">🛡️</div><b>تنسيق الإكسل محفوظ 100%</b><p>يكتب النقاط في خلايا الملف الأصلي ويحفظ نسخة كاملة بنفس الخطوط والحدود والترويسة دون أي تغيير في البنية.</p></div>
+      <div class="card"><div class="ic">🧠</div><b>الوثيقة الذكية</b><p>وثيقة حجز مطابقة للنموذج الرسمي من ملف الإكسل: كتابة مباشرة، حجز صوتي بقراءة الأسماء، وطباعة فارغة أو مملوءة.</p></div>
+      <div class="card"><div class="ic">🤖</div><b>قراءة بالذكاء الاصطناعي</b><p>يقرأ صورة الورقة (Google Gemini أو Groq مجانًا، أو OpenAI وClaude) ويملأ الوثيقة وأنت تراجع الخانات المشكوك فيها.</p></div>
+      <div class="card"><div class="ic">👁️</div><b>إدخال بالعين (محلي 100%)</b><p>يقصّ كل خانة من الصورة ويكبّرها، وتكتب الرقم فتنتقل للتالية بـ Enter — لا يخرج شيء من جهازك.</p></div>
+      <div class="card"><div class="ic">🖼️</div><b>صور متعددة + PDF</b><p>أضف عدة صور دفعة واحدة أو ملفات PDF تُحوّل صفحاتها إلى صور تلقائيًا، برؤوس واضحة عالية الدقة.</p></div>
+      <div class="card"><div class="ic">🔗</div><b>مطابقة الأقسام تلقائيًا</b><p>يربط كل صورة بقسمها (الفوج والمادة) من اسم الملف، وتعدّل المطابقة من قائمة بسيطة قبل المعالجة.</p></div>
+      <div class="card"><div class="ic">✂️</div><b>القص محفوظ لكل قسم</b><p>الزوايا وعدد الصفوف محفوظة مع كل قسم — عد لاحقًا فيطبّق القص ويسترجع النقاط تلقائيًا، وينبّهك لأي قسم لم يُقص بعد.</p></div>
+      <div class="card"><div class="ic">💾</div><b>مسودات لا تضيع</b><p>النقاط المدخلة محفوظة لكل ملف على القرص وتسترجع تلقائيًا، مع حفظ مباشر بـ Ctrl+S وحوار النظام.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-title">كيف تعمل؟</div>
+    <div class="sec-sub">خمس خطوات واضحة من ملف الإكسل حتى الحفظ النهائي.</div>
+    <div class="steps">
+      <div class="step"><b>طريقة الحجز</b><p>اختر: وثيقة ذكية، ذكاء اصطناعي من الصورة، أو إدخال بالعين.</p></div>
+      <div class="step"><b>الملفات والإعدادات</b><p>افتح ملف الإكسل (حوار النظام أو السحب والإفلات) واختر الأعمدة المراد ملؤها.</p></div>
+      <div class="step"><b>الصور والأقسام</b><p>أضف صورًا و PDF، واربط كل صورة بقسمها — مع تخمين تلقائي ذكي.</p></div>
+      <div class="step"><b>تحديد الجدول</b><p>انقر زوايا الجدول الأربع؛ القص يُحفظ مع القسم ويُعاد استخدامه تلقائيًا.</p></div>
+      <div class="step"><b>المراجعة والحفظ</b><p>راجع النقاط وصحّحها ثم احفظ — كل الأقسام تُكتب في الملف دفعة واحدة بنفس التنسيق.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-title">شكل وثيقة الحجز</div>
+    <div class="sec-sub">جدول رسمي مطابق للنموذج، جاهز للكتابة أو للطباعة الفارغة.</div>
+    <div class="docmock">
+      <h3>وثيقة حجز النقاط الذكية</h3>
+      <div class="meta"><span>الفصل الأول</span><span>السنة الدراسية : 2025/2026</span><span>الفوج التربوي : 1 ع تكنولوجيا</span><span>مادة : الرياضيات</span></div>
+      <table>
+        <thead><tr><th style="width:8%">الرقم</th><th>اللقب والاسم</th><th style="width:7%">#</th><th style="width:13%">معدل النشاطات</th><th style="width:10%">الفرض</th><th style="width:10%">الاختبار</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td style="text-align:right;font-weight:600">بن عمار محمد أمين</td><td>1</td><td class="fill">15</td><td class="fill">12.5</td><td class="fill">14</td></tr>
+          <tr><td>2</td><td style="text-align:right;font-weight:600">شريف ياسمين</td><td>2</td><td class="fill">17</td><td class="fill">16</td><td class="fill">18.5</td></tr>
+          <tr><td>3</td><td style="text-align:right;font-weight:600">زروقي عبد الرحمان</td><td>3</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="foot">اكتب النقطة داخل الخانة بخط واضح، واترك الخانة فارغة إن لم توجد نقطة &nbsp;&nbsp; الفاصلة العشرية: 12.5</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="dev-credit">
+      <div class="dev-star">✦</div>
+      <div class="dev-label">تطوير وإنتاج</div>
+      <div class="dev-name">Hakim BOUZOURDAZ</div>
+      <div class="dev-copy">© 2026 — جميع الحقوق محفوظة</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">حجز النقاط من دفتر التنقيط — نسخة مكتبي • يعمل على Windows 8.1 / 10 / 11 (64-bit)</div>
+</footer>
+
+</body>
+</html>
