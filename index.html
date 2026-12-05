@@ -464,8 +464,8 @@ footer .brand{font-size:17px}
         <div><b>1</b><div><h5>ثبّت البرنامج وشغّله</h5><p>تظهر شاشة التفعيل مع «معرف الجهاز» الخاص بك.</p></div></div>
         <div><b>2</b><div><h5>أرسل معرف الجهاز</h5><p>عبر الزر داخل البرنامج أو عبر تلغرام أو واتساب أو البريد: <bdi dir="ltr">hbouzourdaz@gmail.com</bdi></p>
           <div class="contact-btns">
-            <a class="cbtn tg" href="https://t.me/hbouzourdaz" target="_blank" rel="noopener">تلغرام <bdi dir="ltr">@hbouzourdaz</bdi></a>
-            <a class="cbtn wa" href="https://wa.me/213549523594" target="_blank" rel="noopener">واتساب <bdi dir="ltr">0549523594</bdi></a>
+            <a class="cbtn tg" href="https://t.me/hbouzourdaz?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20Hakim%20BOUZOURDAZ%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%C2%AB%D8%AA%D9%86%D9%82%D9%8A%D8%B7%20%D8%A8%D8%B1%D9%88%C2%BB%20(1000%20%D8%AF%D8%AC).%0A%D9%85%D8%B9%D8%B1%D9%81%20%D8%AC%D9%87%D8%A7%D8%B2%D9%8A%20(Device%20ID)%3A%20" target="_blank" rel="noopener">تلغرام <bdi dir="ltr">@hbouzourdaz</bdi></a>
+            <a class="cbtn wa" href="https://wa.me/213549523594?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20Hakim%20BOUZOURDAZ%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%C2%AB%D8%AA%D9%86%D9%82%D9%8A%D8%B7%20%D8%A8%D8%B1%D9%88%C2%BB%20(1000%20%D8%AF%D8%AC).%0A%D9%85%D8%B9%D8%B1%D9%81%20%D8%AC%D9%87%D8%A7%D8%B2%D9%8A%20(Device%20ID)%3A%20" target="_blank" rel="noopener">واتساب <bdi dir="ltr">0549523594</bdi></a>
             <a class="cbtn em" href="mailto:hbouzourdaz@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D9%86%D9%82%D9%8A%D8%B7%20%D8%A8%D8%B1%D9%88">✉ البريد الإلكتروني</a>
           </div>
         </div></div>
@@ -531,9 +531,8 @@ footer .brand{font-size:17px}
   fetch('https://api.github.com/repos/hbouzourdaz/TanqitDesktop/releases', { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => (r.ok ? r.json() : null))
     .then(list => {
-      if (!Array.isArray(list) || !list.length) return;
-      const rels = list.filter(r => !r.draft && Array.isArray(r.assets));
-      if (!rels.length) return;
+      const rels = Array.isArray(list) ? list.filter(r => !r.draft && Array.isArray(r.assets)) : [];
+      if (!rels.length) throw new Error('no releases');
 
       const latest = rels[0];
       const exe = latest.assets.find(a => /\.exe$/i.test(a.name) && !/uninstaller/i.test(a.name));
@@ -570,7 +569,7 @@ footer .brand{font-size:17px}
     })
     .catch(() => {
       const box = document.getElementById('releases-list');
-      if (box) box.innerHTML = '<div class="rel-card"><span class="rel-date">تعذر جلب قائمة الإصدارات — تأكد من الاتصال بالإنترنت.</span></div>';
+      if (box) box.innerHTML = '<div class="rel-card"><span class="rel-date">تعذر جلب القائمة الآن.</span><div class="rel-files"><a class="rel-dl p" href="https://github.com/hbouzourdaz/TanqitDesktop/releases" target="_blank" rel="noopener">كل الإصدارات على GitHub</a></div></div>';
     });
 })();
 </script>
