@@ -46,11 +46,11 @@ section.alt{background:var(--card2);border-block:1px solid var(--line)}
 /* ---------- الشريط العلوي ---------- */
 .nav{position:sticky;top:0;z-index:50;background:rgba(27,52,77,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
 .nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
 .brand img{width:36px;height:36px;border-radius:9px}
 .brand small{font-size:11px;font-weight:700;background:var(--gold);color:#14202b;border-radius:6px;padding:1px 7px;margin-inline-start:4px}
 .nav-links{display:flex;gap:4px;margin-inline-start:auto}
-.nav-links a{padding:7px 12px;border-radius:8px;font-size:14.5px;color:#dce7f2;transition:background .15s,color .15s}
+.nav-links a{white-space:nowrap;padding:7px 12px;border-radius:8px;font-size:14.5px;color:#dce7f2;transition:background .15s,color .15s}
 .nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
 .nav-cta{padding:9px 16px!important;font-size:14.5px}
 .icon-btn{all:unset;cursor:pointer;width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#dce7f2;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);flex-shrink:0}
@@ -172,7 +172,7 @@ html[data-theme=dark] .cbtn.em{background:#2f5b85}
 .rel-dl:hover{border-color:var(--navy)}
 .rel-dl.p{background:var(--navy2);border-color:var(--navy2);color:#fff}
 html[data-theme=dark] .rel-dl.p{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14202b;border-color:var(--gold2)}
-.rel-notes{width:100%;font-size:13.5px;color:var(--muted);white-space:pre-line;border-top:1px dashed var(--line);padding-top:8px;display:none}
+.rel-notes{width:100%;font-size:13.5px;line-height:1.8;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;display:none}.rel-notes .rn-h{font-weight:700;color:var(--ink);margin:6px 0 2px}.rel-notes ul{margin:2px 0 6px;padding-inline-start:20px}.rel-notes li{margin:2px 0}.rel-notes p{margin:4px 0}.rel-notes b{color:var(--ink)}
 .rel-card.latest .rel-notes{display:block}
 
 /* ---------- الأسئلة ---------- */
@@ -197,6 +197,14 @@ footer .brand{color:var(--ink)}
   .g4,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .nav-links a:not(.nav-cta){padding:7px 8px;font-size:14px}
+}
+@media (max-width:1160px){
+  #menu-btn{display:inline-flex}
+  .nav-links{position:absolute;top:64px;right:0;left:0;flex-direction:column;gap:2px;padding:10px 20px 16px;background:#1b344d;border-bottom:1px solid rgba(255,255,255,.12);display:none;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+  .nav.open .nav-links{display:flex}
+  .nav-links a{padding:11px 12px!important;font-size:15.5px!important}
+  .nav-links .nav-cta{margin-top:6px}
+  .nav .wrap > .icon-btn:first-of-type{margin-inline-start:auto}
 }
 @media (max-width:900px){
   #menu-btn{display:inline-flex}
@@ -259,6 +267,7 @@ footer .brand{color:var(--ink)}
       <a href="#tools">أدوات الأستاذ</a>
       <a href="#features">المزايا</a>
       <a href="#gallery">صور البرنامج</a>
+      <a href="guide.html">دليل الاستخدام</a>
       <a href="#price">السعر والتفعيل</a>
       <a href="#releases">الإصدارات</a>
       <a href="#faq">أسئلة</a>
@@ -462,6 +471,39 @@ footer .brand{color:var(--ink)}
   </div>
 </section>
 
+<section id="videos">
+  <div class="wrap">
+    <div class="head-c">
+      <span class="eyebrow">فيديوهات الشرح</span>
+      <h2 class="h2">تعلّم كل قسم في دقائق</h2>
+      <p class="sub">فيديو قصير لكل تطبيق وقسم، ودليل استخدام كامل بالصور قابل للتحميل PDF.</p>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+      <a class="btn btn-main" href="guide.html">📘 دليل الاستخدام الكامل</a>
+      <a class="btn btn-line" href="Tanqit-Pro-Guide.pdf" download>⬇ تحميل الدليل PDF</a>
+    </div>
+  </div>
+  <style>
+    .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:26px}
+    .vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .vcard video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+    .vcard div{padding:12px 14px}
+    .vcard b{display:block;color:var(--ink)}
+    .vcard small{color:var(--muted)}
+    .vcat{grid-column:1/-1;margin:10px 0 -4px;font-weight:700;color:var(--ink2);font-size:15px}
+  </style>
+  <script>
+  (function(){
+    var BASE='https://github.com/hbouzourdaz/TanqitDesktop/releases/download/guide-videos/';
+    var G=[['حجز النقاط',[['01-voice.mp4','الحجز الصوتي','الوثيقة الذكية'],['02-ai.mp4','الحجز بالذكاء الاصطناعي من الصورة','قراءة ورقة النقاط وتعبئة الجدول'],['03-eye.mp4','الإدخال بالعين','قص الخانات والكتابة دون إنترنت'],['09-nojoms-send.mp4','الإرسال من الوثيقة إلى نجوم المؤسسة','نجوم المؤسسة']]],
+           ['أدوات الأستاذ',[['06-moaid.mp4','مُعِدّ','الفروض والاختبارات'],['05-mozakarati.mp4','مُذكّرتي','المذكرات التربوية'],['04-analyzer.mp4','تحليل النتائج','التقارير والشهادات']]],
+           ['المؤسسة',[['07-honors.mp4','لوحة الشرف','العرض المتحرك وتصدير الفيديو'],['08-competition.mp4','المسابقات','الفرق والأسئلة والمؤقت']]]];
+    var h='';G.forEach(function(g){h+='<div class="vcat">'+g[0]+'</div>';g[1].forEach(function(v){h+='<div class="vcard"><video controls preload="none" src="'+BASE+v[0]+'"></video><div><b>'+v[1]+'</b><small>'+v[2]+'</small></div></div>';});});
+    document.getElementById('vgrid').innerHTML=h;
+  })();
+  </script>
+</section>
 <section class="alt" id="price">
   <div class="wrap price-grid">
     <div class="price">
@@ -575,6 +617,24 @@ footer .brand{color:var(--ink)}
 (function syncReleases() {
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const mb = sz => sz ? Math.round(sz / (1024 * 1024)) + ' MB' : '';
+  /* ملاحظات الإصدار تُكتب بصيغة Markdown على GitHub: تُعرض هنا نصًا نظيفًا بلا رموز # أو ** */
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<b>$1</b>').replace(/`([^`]+)`/g, '$1').replace(/(^|\s)\*(\S[^*]*?)\*(?=\s|$)/g, '$1$2').replace(/\*\*|(^|\s)#+(?=\s)/g, '$1');
+  const mdNotes = body => {
+    const lines = String(body || '').replace(/\r/g, '').split('\n');
+    let html = '', inList = false, first = true;
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (first && /^#\s/.test(line)) { first = false; continue; }
+      first = false;
+      const h = line.match(/^#{1,6}\s*(.+)$/);
+      const li = line.match(/^(?:[-*+•]|\d+[.)])\s+(.+)$/);
+      if (li) { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + inl(li[1]) + '</li>'; continue; }
+      if (inList) { html += '</ul>'; inList = false; }
+      html += h ? '<div class="rn-h">' + inl(h[1].replace(/#+\s*$/, '')) + '</div>' : '<p>' + inl(line) + '</p>';
+    }
+    return html + (inList ? '</ul>' : '');
+  };
   const box = document.getElementById('releases-list');
   fetch('https://api.github.com/repos/hbouzourdaz/TanqitDesktop/releases?per_page=50', { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => (r.ok ? r.json() : null))
@@ -594,7 +654,7 @@ footer .brand{color:var(--ink)}
           const isExe = /\.exe$/i.test(a.name);
           return `<a class="rel-dl${isExe && idx === 0 ? ' p' : ''}" href="${esc(a.browser_download_url)}">${isExe ? 'مثبّت Windows' : 'نسخة محمولة ZIP'}${a.size ? ' (' + mb(a.size) + ')' : ''}</a>`;
         }).join('');
-        const notes = idx === 0 && rel.body ? `<div class="rel-notes">${esc(String(rel.body).replace(/^[^\n]*\n+/, '').replace(/^- /gm, '• ').slice(0, 900))}</div>` : '';
+        const notes = idx === 0 && rel.body ? `<div class="rel-notes">${mdNotes(rel.body)}</div>` : '';
         return `<div class="rel-card${idx === 0 ? ' latest' : ''}"><div class="rel-meta"><span class="rel-ver">v${esc(ver)}</span>${idx === 0 ? '<span class="rel-tag">الأحدث</span>' : ''}${dt ? `<span class="rel-date">${esc(dt)}</span>` : ''}</div><div class="rel-files">${btns || '<span class="rel-date">لا توجد ملفات</span>'}</div>${notes}</div>`;
       }).join('');
     })
