@@ -202,6 +202,11 @@ html[data-theme=dark] .ul li svg{background:var(--gold2);color:var(--gold-fg)}
 .price .amt{font-family:'Thmanyah Serif Display','Thmanyah Sans',sans-serif;font-size:clamp(52px,7vw,72px);font-weight:900;line-height:1.05;margin:14px 0 4px;color:var(--gold)}
 .price .amt small{font-size:22px;color:#fff;font-family:'Thmanyah Sans',sans-serif}
 .price .per{color:#c9d6e3;font-size:14.5px}
+.rip-pay{position:relative;z-index:1;margin:0 0 20px;padding:12px 14px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.06);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.rip-pay .lbl{font-weight:700;font-size:14px;color:#fff}
+.rip-pay .num{grid-column:1/-1;direction:ltr;text-align:center;font-family:Consolas,monospace;font-weight:800;font-size:clamp(15px,4.4vw,20px);letter-spacing:1px;color:var(--gold);word-break:break-all;user-select:all}
+.rip-pay button{all:unset;cursor:pointer;padding:5px 12px;border-radius:9px;font-weight:700;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.rip-pay button:hover{background:rgba(255,255,255,.2)}
 .price .ul{margin:22px 0 26px}.price .ul li svg{background:var(--gold);color:var(--gold-fg)}
 .act{display:grid;gap:14px}
 .act-step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
@@ -630,6 +635,7 @@ footer .brand{color:var(--ink)}
         <li><svg class="i"><use href="#i-check"/></svg>تحديثات تلقائية مجانية</li>
         <li><svg class="i"><use href="#i-check"/></svg>دعم مباشر من المطوّر</li>
       </ul>
+      <div class="rip-pay"><span class="lbl">الدفع عبر بريدي موب — RIP</span><button type="button" class="copy-rip">نسخ</button><span class="num">00799999002058843442</span></div>
       <a class="btn btn-main" href="#download" style="width:100%"><svg class="i"><use href="#i-dl"/></svg>حمّل البرنامج الآن</a>
     </div>
     <div>
@@ -717,6 +723,7 @@ footer .brand{color:var(--ink)}
     if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
     try { localStorage.setItem('tq_site_theme', dark ? 'dark' : 'light'); } catch (e) {}
   };
+  document.querySelectorAll('.copy-rip').forEach((b) => b.onclick = async () => { const el = b.parentNode.querySelector('.num'); try { await navigator.clipboard.writeText(el.textContent.trim()); } catch (e) { const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); } b.textContent = 'تم النسخ ✓'; setTimeout(() => { b.textContent = 'نسخ'; }, 1600); });
   /* رسالة الدفع الجاهزة */
   const msg = 'السلام عليكم أستاذ Hakim BOUZOURDAZ\nأرغب في تفعيل برنامج «تنقيط برو» (2000 دج).\nرمز الجهاز: ';
   document.getElementById('c-tg').href = 'https://t.me/hbouzourdaz?text=' + encodeURIComponent(msg);
