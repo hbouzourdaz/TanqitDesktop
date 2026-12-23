@@ -64,7 +64,7 @@ html[data-theme=dark] .h2,html[data-theme=dark] .hero h1{color:#f2f7fc}
 .brand img{width:34px;height:34px;border-radius:9px}
 .brand small{font-size:11px;font-weight:700;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--gold-fg);border-radius:7px;padding:1px 7px;margin-inline-start:2px}
 .nav-links{display:flex;gap:2px;margin-inline-start:auto;align-items:center}
-.nav-links a{white-space:nowrap;padding:6px 10px;border-radius:999px;font-size:13.5px;color:var(--muted);transition:background .2s,color .2s}
+.nav-links a{white-space:nowrap;padding:6px 8px;border-radius:999px;font-size:13.5px;color:var(--muted);transition:background .2s,color .2s}
 .nav-links a:hover{color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,transparent)}
 .nav-links a.nav-cta,.nav-links a.nav-cta:hover{background:linear-gradient(135deg,#e9b23a,var(--gold));color:var(--gold-fg)}
 .nav-cta{padding:8px 18px!important;font-size:14px;min-height:38px;color:var(--gold-fg)!important;font-weight:800;margin-inline-start:6px}
@@ -261,12 +261,26 @@ footer .brand{color:var(--ink)}
 .reveal{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s ease}
 .reveal.in{opacity:1;translate:0 0}
 
+/* ---------- تطبيق أندرويد ---------- */
+.app-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4.5vw,60px);align-items:center}
+.app-sec .h2{text-align:start;margin-top:14px}
+.app-sec .lead2{color:var(--muted);margin:0 0 18px;font-size:16px}
+.app-dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px}
+.app-dl small{font-size:13.5px;color:var(--muted)}
+.app-how{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.phones{display:flex;justify-content:center;align-items:center}
+.phones img{width:36%;height:auto;aspect-ratio:1/2;border-radius:24px;border:6px solid var(--n-900);background:var(--card2);box-shadow:var(--shadow-lg)}
+html[data-theme=dark] .phones img{border-color:var(--line2)}
+.phones img:nth-child(2){position:relative;z-index:2;width:40%;margin-inline:-5%}
+@media (max-width:900px){.app-sec{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.app-dl .btn{flex:1 1 100%}.phones img{border-width:4px;border-radius:18px}}
+
 /* ---------- تجاوب كامل ---------- */
 @media (max-width:1080px){
   .g4,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
 }
-@media (max-width:1160px){
+@media (max-width:1240px){
   #menu-btn{display:inline-flex}
   .nav-links{position:absolute;top:calc(100% + 8px);right:0;left:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:none;box-shadow:var(--shadow)}
   .nav.open .nav-links{display:flex}
@@ -303,6 +317,7 @@ footer .brand{color:var(--ink)}
 <body id="top">
 <div id="read-progress" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0zM7.5 10.2 5.6 7M16.5 10.2 18.4 7M9 13.8h.01M15 13.8h.01"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
@@ -334,6 +349,7 @@ footer .brand{color:var(--ink)}
       <a href="#tools">أدوات الأستاذ</a>
       <a href="#books">الدفاتر</a>
       <a href="#features">المزايا</a>
+      <a href="#android">أندرويد</a>
       <a href="#gallery">صور البرنامج</a>
       <a href="guide.html">دليل الاستخدام</a>
       <a href="#price">السعر والتفعيل</a>
@@ -350,12 +366,12 @@ footer .brand{color:var(--ink)}
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill"><b id="ver-badge">الإصدار الأحدث</b> برنامج مكتبي لنظام Windows</span>
+      <span class="pill"><b id="ver-badge">الإصدار الأحدث</b> لنظام Windows وهواتف أندرويد</span>
       <h1>احجز نقاط تلاميذك<br><span class="squig">في دقائق<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 60 2, 110 20, 160 9 S 250 4, 296 12"/></svg></span>، بدقة كاملة</h1>
       <p class="lead">تنقيط برو يكتب النقاط مباشرة في ملف الإكسل الرسمي دون المساس بتنسيقه — بالكتابة، بالصوت، بالعين من صورة الورقة، أو بالذكاء الاصطناعي. ومعه أدوات لإعداد الفروض والمذكرات لكل الأطوار وتحليل فوري للنتائج.</p>
       <div class="cta-row" id="download">
         <a class="btn btn-main" id="dl-exe" href="https://github.com/hbouzourdaz/TanqitDesktop/releases/latest"><svg class="i"><use href="#i-dl"/></svg>تحميل البرنامج لـ Windows</a>
-        <a class="btn btn-ghost" href="#methods">اكتشف طرق الحجز</a>
+        <a class="btn btn-ghost dl-apk" href="https://github.com/hbouzourdaz/TanqitDesktop/raw/main/android/TanqitPro-1.5.5.apk"><svg class="i"><use href="#i-android"/></svg>تحميل تطبيق أندرويد</a>
       </div>
       <div class="dl-meta">ملف التثبيت الرسمي <span id="dl-size"></span> • تحديث تلقائي مدمج • الترخيص <b>2000 دج</b> لكل جهاز</div>
       <ul class="checks">
@@ -555,6 +571,31 @@ footer .brand{color:var(--ink)}
   </div>
 </section>
 
+<section id="android">
+  <div class="wrap app-sec">
+    <div>
+      <span class="eyebrow">جديد: تطبيق أندرويد</span>
+      <h2 class="h2">تنقيط برو في هاتفك</h2>
+      <p class="lead2">افتح ملف الإكسل الرسمي من هاتفك، واحجز النقاط بلوحة أرقام كبيرة أو بالصوت أو بتصوير الورقة، ثم احفظه بتنسيقه نفسه.</p>
+      <ul class="ul">
+        <li><svg class="i"><use href="#i-check"/></svg>واجهة خاصة بالهاتف: تلميذ واحد في كل مرة والانتقال تلقائي</li>
+        <li><svg class="i"><use href="#i-check"/></svg>تصوير ورقة النقاط ومراجعة القراءة قبل اعتمادها</li>
+        <li><svg class="i"><use href="#i-check"/></svg>النتائج والتقارير وأدوات الأستاذ والدفاتر نفسها</li>
+      </ul>
+      <div class="app-dl">
+        <a class="btn btn-main dl-apk" href="https://github.com/hbouzourdaz/TanqitDesktop/raw/main/android/TanqitPro-1.5.5.apk"><svg class="i"><use href="#i-dl"/></svg>تحميل تطبيق أندرويد</a>
+        <small>الإصدار <span id="apk-ver">1.5.5</span> (<bdi dir="ltr" id="apk-size">27 MB</bdi>) • أندرويد 8 أو أحدث</small>
+      </div>
+      <p class="app-how">بعد التحميل افتح ملف <bdi dir="ltr">APK</bdi> واسمح بالتثبيت من المتصفح عندما يطلب الهاتف ذلك. للهاتف «رمز جهاز» خاص به، والتفعيل بالخطوات نفسها.</p>
+    </div>
+    <div class="phones">
+      <img src="img/app-home.webp" width="560" height="1120" alt="الشاشة الرئيسية لتطبيق تنقيط برو" loading="lazy">
+      <img src="img/app-quick.webp" width="560" height="1120" alt="الحجز السريع بلوحة الأرقام" loading="lazy">
+      <img src="img/app-results.webp" width="560" height="1120" alt="نتائج القسم وتوزيع المعدلات" loading="lazy">
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="how">
   <div class="wrap">
     <div class="head-c">
@@ -680,7 +721,7 @@ footer .brand{color:var(--ink)}
       <details><summary>ماذا لو حجزت جزءًا من النقاط ثم أغلقت البرنامج؟</summary><p>كل نقطة تُحفظ تلقائيًا كمسودة. عند إعادة فتح الملف تجد عملك كما تركته، ويخبرك البرنامج بالتلاميذ الذين لم تكتمل نقاطهم.</p></details>
       <details><summary>هل يمكن حجز قسم بطريقة وقسم آخر بطريقة مختلفة؟</summary><p>نعم. كل الطرق تكتب في الوثيقة نفسها، وينبّهك البرنامج إن كان القسم محجوزًا سابقًا بطريقة أخرى ويعرض نقاطه الموجودة.</p></details>
       <details><summary>كيف أدفع وأحصل على المفتاح؟</summary><p>أرسل طلب التفعيل مع رمز جهازك عبر تلغرام @hbouzourdaz أو واتساب 0549523594 أو البريد، وبعد الدفع (2000 دج) يصلك رمز الترخيص (<bdi dir="ltr">TP-…</bdi>) أو ملف التفعيل الخاص بجهازك. المفاتيح القديمة تبقى صالحة.</p></details>
-      <details><summary>على أي أنظمة يعمل؟</summary><p>Windows 10 و 11 (64-bit). يُثبَّت مع اختصار على سطح المكتب وفي قائمة ابدأ، ويتحدّث تلقائيًا.</p></details>
+      <details><summary>على أي أنظمة يعمل؟</summary><p>Windows 10 و 11 (64-bit). يُثبَّت مع اختصار على سطح المكتب وفي قائمة ابدأ، ويتحدّث تلقائيًا. ويوجد <a href="#android" style="color:var(--link);text-decoration:underline">تطبيق للهواتف</a> بنظام أندرويد 8 أو أحدث.</p></details>
     </div>
   </div>
 </section>
@@ -701,7 +742,7 @@ footer .brand{color:var(--ink)}
   <div class="wrap">
     <div>
       <a class="brand" href="#top"><img src="img/icon.png" alt="">تنقيط برو</a>
-      <div class="copy">برنامج مكتبي لحجز النقاط من دفتر التنقيط • Windows 10 / 11 (64-bit)</div>
+      <div class="copy">برنامج حجز النقاط من دفتر التنقيط • Windows 10 / 11 (64-bit) • أندرويد 8 أو أحدث</div>
       <div class="copy" style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://hbouzourdaz.github.io/maslaha-pro-releases/">موقع مصلحة برو</a><a href="https://hbouzourdaz.github.io/hakim-apps/">كل برامج حكيم</a></div>
     </div>
     <div class="dev">تطوير وإنتاج <b>Hakim BOUZOURDAZ</b><div class="copy">© 2026 — جميع الحقوق محفوظة</div></div>
@@ -771,14 +812,21 @@ footer .brand{color:var(--ink)}
       const exe = latest.assets.find(a => /\.exe$/i.test(a.name) && !/uninstaller/i.test(a.name));
       const exeBtn = document.getElementById('dl-exe');
       if (exe && exeBtn) { exeBtn.href = exe.browser_download_url; document.getElementById('dl-size').textContent = '(' + mb(exe.size) + ')'; }
+      /* ملف أندرويد: من أحدث إصدار يحتويه، وإلا يبقى الرابط الثابت أعلاه */
+      const apk = rels.filter(r => !r.prerelease).flatMap(r => r.assets).find(a => /\.apk$/i.test(a.name));
+      if (apk) {
+        document.querySelectorAll('.dl-apk').forEach(a => { a.href = apk.browser_download_url; });
+        document.getElementById('apk-size').textContent = mb(apk.size);
+        const av = apk.name.match(/\d+\.\d+\.\d+/); if (av) document.getElementById('apk-ver').textContent = av[0];
+      }
       document.getElementById('ver-badge').textContent = 'الإصدار ' + String(latest.tag_name).replace(/^v/i, '');
       box.innerHTML = rels.map((rel, idx) => {
         const ver = String(rel.tag_name || rel.name || '').replace(/^v/i, '');
         const dt = rel.published_at ? String(rel.published_at).slice(0, 10) : '';
-        const files = rel.assets.filter(a => /\.(exe|zip)$/i.test(a.name) && !/uninstaller/i.test(a.name));
+        const files = rel.assets.filter(a => /\.(exe|zip|apk)$/i.test(a.name) && !/uninstaller/i.test(a.name));
         const btns = files.map(a => {
           const isExe = /\.exe$/i.test(a.name);
-          return `<a class="rel-dl${isExe && idx === 0 ? ' p' : ''}" href="${esc(a.browser_download_url)}">${isExe ? 'مثبّت Windows' : 'نسخة محمولة ZIP'}${a.size ? ' (' + mb(a.size) + ')' : ''}</a>`;
+          return `<a class="rel-dl${isExe && idx === 0 ? ' p' : ''}" href="${esc(a.browser_download_url)}">${isExe ? 'مثبّت Windows' : /\.apk$/i.test(a.name) ? 'تطبيق أندرويد' : 'نسخة محمولة ZIP'}${a.size ? ' (' + mb(a.size) + ')' : ''}</a>`;
         }).join('');
         const notes = idx === 0 && rel.body ? `<div class="rel-notes">${mdNotes(rel.body)}</div>` : '';
         return `<div class="rel-card${idx === 0 ? ' latest' : ''}"><div class="rel-meta"><span class="rel-ver">v${esc(ver)}</span>${idx === 0 ? '<span class="rel-tag">الأحدث</span>' : ''}${dt ? `<span class="rel-date">${esc(dt)}</span>` : ''}</div><div class="rel-files">${btns || '<span class="rel-date">لا توجد ملفات</span>'}</div>${notes}</div>`;
